@@ -1,3 +1,5 @@
+package y2025;
+
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 

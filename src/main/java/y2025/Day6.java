@@ -1,3 +1,5 @@
+package y2025;
+
 import java.util.List;
 
 public class Day6

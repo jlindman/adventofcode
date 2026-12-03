@@ -1,3 +1,5 @@
+package y2025;
+
 import java.util.*;
 import java.util.regex.Pattern;
 

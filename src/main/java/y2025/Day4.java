@@ -1,3 +1,5 @@
+package y2025;
+
 public class Day4
 {
     public static final boolean DEBUG = false;

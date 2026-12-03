@@ -1,3 +1,5 @@
+package y2025;
+
 import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.List;

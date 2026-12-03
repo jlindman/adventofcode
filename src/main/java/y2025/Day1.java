@@ -1,3 +1,5 @@
+package y2025;
+
 public class Day1
 {
     static final String testInput = """
