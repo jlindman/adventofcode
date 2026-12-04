@@ -4,16 +4,6 @@ import java.util.List;
 
 public class Day3
 {
-    static String testInput = """
-#...#..
-.......
-..#...#
-.......
-#...#..
-.......
-..#...#
-""";
-
     static String puzzleInput = """
 ............#.#.................#.............#....#..............#..#................#......#............................#..................
 .....................#...............................................................#.#.....................................................
@@ -161,8 +151,8 @@ public class Day3
     public static void main(String[] args)
     {
         Day3 event = new Day3();
-        event.solvePart1();
-        //event.solvePart2();
+        //event.solvePart1();
+        event.solvePart2();
     }
 
     int count = 0;
@@ -199,7 +189,52 @@ public class Day3
         System.out.println("Answer: " + count);
     }
 
+    static String testInput = """
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+""";
+
     private void solvePart2()
     {
+        String input = testInput;
+        List<String> rows = input.lines().toList();
+        int width = rows.getFirst().length();
+        int height = rows.size();
+
+        for (int row = 0; row < height - 1; row++) {
+            for (int col = 0; col < width - 1; col++) {
+
+                // Upper left corner
+                if (rows.get(row).charAt(col) == '#') {
+
+                    // Check every tree in the square right and down
+                    for (int c = col + 1; c < width; c++) {
+                        for (int r = row; r < height - 1; r++) {
+                            // Upper right corner
+                            if (rows.get(r).charAt(c) == '#') {
+                                System.out.println("Checking square [" + r + ", " + c + "]");
+                                int dx = c - col;
+                                int dy = r - row;
+
+                                // Lower left and right corners
+                                if (row + dy < height && col - dx >= 0 && rows.get(row + dy).charAt(col - dx) == '#'
+                                        && r + dx < height && c - dy >= 0 && rows.get(r + dx).charAt(c - dy) == '#') {
+                                    // Found square
+                                    count++;
+                                    //                                System.out.println("Found square at row = " + row + ", col = " + col);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        System.out.println("Answer: " + count);
     };
 }
