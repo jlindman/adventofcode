@@ -190,18 +190,18 @@ public class Day3
     }
 
     static String testInput = """
-....#..
-.......
-#......
-.......
-......#
-.......
-..#....
+#######
+#######
+#######
+#######
+#######
+#######
+#######
 """;
 
     private void solvePart2()
     {
-        String input = testInput;
+        String input = puzzleInput;
         List<String> rows = input.lines().toList();
         int width = rows.getFirst().length();
         int height = rows.size();
@@ -213,16 +213,17 @@ public class Day3
                 if (rows.get(row).charAt(col) == '#') {
 
                     // Check every tree in the square right and down
-                    for (int c = col + 1; c < width; c++) {
-                        for (int r = row; r < height - 1; r++) {
+                    for (int r = row; r < height; r++) {
+                        for (int c = col + 1; c < width; c++) {
                             // Upper right corner
                             if (rows.get(r).charAt(c) == '#') {
-                                System.out.println("Checking square [" + r + ", " + c + "]");
+//                                System.out.println("Checking square [" + c + ", " + r + "]");
                                 int dx = c - col;
                                 int dy = r - row;
+//                                System.out.println("dx = " + dx + ", dy = " + dy);
 
                                 // Lower left and right corners
-                                if (row + dy < height && col - dx >= 0 && rows.get(row + dy).charAt(col - dx) == '#'
+                                if (row + dx < height && col - dy >= 0 && rows.get(row + dx).charAt(col - dy) == '#'
                                         && r + dx < height && c - dy >= 0 && rows.get(r + dx).charAt(c - dy) == '#') {
                                     // Found square
                                     count++;
