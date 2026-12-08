@@ -1,58 +1,43 @@
 package y2026;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
-
-import static java.nio.file.Files.move;
+import java.util.SortedSet;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class Day2
 {
-    static final String testInput = "obbvb";
+    public static final String WAYPOINTS = "roygbvroygbv";
 
-    static String input = """
-""";
+    static final String testInput = "roygbv";
+
+    static String input = "ryyrvrbobvovorobrvvobbororboyvvrbobroboborovboryroyorrooorbborboboyooovrrorovrvbrrryooooorrbrorrrybyrrvyrbborooroooryboyvvybybrbrovyrrrobbrbyybrrvrrryovrovyyvyrrborobrvrobryyrborvovrrrroorrrvryryrryyovbvyboybvoorrbybbrvrbvooyoybborbybvboooorvoyrybrbbrrbbryobrrbrrbrrrooyrrrovvrbrrrbrobrobboyrrrbrororbvrrybvoyovyvbbbrooyvbrrooboobrbrbrborrrryrvborboororryvbrrbrrrbbyobbrryoovbbbyoobbryboobrrrborbbrorvyybvborvoorobrbyrrvbyorybbvbyobboryoorrbvorvbbbyvoryorybrbroobrorryyyroorbovbybrrbrrobbbbvorovryrovbrrrrybrorbryboorvboyrvoorrrbrbvovbbvrvrororobbbrrvroooyobvooyvrbrroyrrroryvrbboyrrvorooorybbyvorrorobbrorbborrbbbbvovryvbvbvvooybbboyyrbrvyvrroobobroyoorroyroovoobborrobyroobrboroooovoobbbvrorrrovrbrybbvbyobyrbbybrbyoroyobbbrvrvyrrobyoobrorvyoroborrorroryoyboyvooobbobyvvbyrbrrbbbrroroyrorbvororrooybobroobrrbbrrorbrboobrbobbrboyvvboooryrorvrvrbrbovrrrrbvrorrooroobyoobbyboryrvryrbbrorybyoooorbrrbobbyooryborybvbybrovobroyyovvvrvoyrovryvroybrvvyroyboooybooyorrorbrobobvoyoobyryyryvoobovbyybovybovoryrorrvrorrybyybrrboo";
 
     public static void main(String[] args)
     {
         Day2 event = new Day2();
-        event.solvePart1();
-        //event.solvePart2();
+        //event.solvePart1();
+        event.solvePart2();
     }
 
-    move(char next)
+
+    void move(int next)
     {
-        Map<String, Integer> dist =
-                Map.of(
-                        "ro", 1,
-                        "ry", 2,
-                        "rg", 3,
-                        "rb", 4,
-                        "rv", 5,
-                        "rr", 6,
+        int currentPos = WAYPOINTS.indexOf(current);
+        int nextPos = WAYPOINTS.indexOf(next, currentPos + 1);
 
-                        "oy", 1,
-                        "og", 2,
-                        "ob", 3,
-                        "ov", 4,
-                        "or", 5,
-                        "oo", 6,
+        //System.out.printf("current = %c, next = %c%n", current, next);
+        //System.out.printf("currentPos = %d, nextPos = %d%n", currentPos, nextPos);
 
-                        );
+        int distance = nextPos - currentPos;
 
-        totalDistance +=
-        switch (current) {
-            case 'r' -> {
-                int i = switch (next) {
-                    case 'o' -> 1;
-                    case 'y' -> 2;
-                    case 'b' -> 3;
-                    case 'v' -> 4;
-                    case 'r' -> 5;
-                    default -> throw new IllegalStateException("Unexpected value: " + next);
-                };
-                yield i;
-            }
-
-        }
+        totalDistance += distance;
+        current = next;
     }
 
     int totalDistance = 0;
@@ -60,19 +45,28 @@ public class Day2
 
     private void solvePart1()
     {
-        roygbvr;
+        input.chars().forEach(this::move);
 
-        char next = 'o';
-
-        move(next);
-
-
-        input.lines().map(String::trim).map(Integer::valueOf).sorted();
-
-        System.out.println("Answer: " + answer);
+        System.out.println("Answer: " + totalDistance);
     }
+
+    List<Character> reordered = new ArrayList<>();
 
     private void solvePart2()
     {
+        String order = "rvbgyo";
+
+        String testInput2 = "rybryb"; //32
+
+        ArrayList<Character> reordered = new ArrayList<>(input.chars()
+                                               .mapToObj(c -> (char) c)
+                                               .toList());
+        reordered.sort(Comparator.comparing(order::indexOf));
+        System.out.println("reordered = " + reordered);
+
+        reordered.forEach(this::move);
+
+        System.out.println("Answer: " + totalDistance);
+
     };
 }
